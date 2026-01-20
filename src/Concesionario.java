@@ -38,12 +38,12 @@ public class Concesionario {
         return this.cochesDisponibles;
     }
     public void mostrarCoche(Coche coche) {
-        System.out.println("Coche: "+coche.toString());
-        mostrarCoche(coche);
+        System.out.println("La información solicitada del coche: ");
+        Coche.mostrarInformacion(coche);
     }
     public static void main(String[] args) {
-        Concesionario Renault = new Concesionario("Renault",1);
-        Renault.leerCoche().toString();
+        Concesionario Renault = new Concesionario("Renault",2);
+        Renault.leerCoche();
         Renault.mostrarCoche(Renault.cochesDisponibles[0]);
         sc.close();
 }

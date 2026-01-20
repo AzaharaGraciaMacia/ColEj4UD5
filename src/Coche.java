@@ -4,13 +4,13 @@ public class Coche {
 
     private int numBastidor;
     private String marca;
-    private enum Color {
+    public enum Color {
         blanco,
         rojo,
         azul,
         verde
     }
-    private enum Combustion {
+    public enum Combustion {
         electrico,
         hibrido,
         gasoil,

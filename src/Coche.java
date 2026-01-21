@@ -61,7 +61,7 @@ public class Coche {
         System.out.println("Color: " + coche.getColor());
         System.out.println("Combustion: " + coche.getCombustion());
     }
-    public static Coche factoriaCoche(String cocheActual, Scanner sc) {
+    public static Coche factoriaCoche(Scanner sc) {
         System.out.println("Introduce el numero de Bastidor: ");
         int numBastidor = sc.nextInt();
         System.out.println("Introduce la Marca: ");

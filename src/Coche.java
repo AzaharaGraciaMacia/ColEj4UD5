@@ -62,18 +62,40 @@ public class Coche {
         System.out.println("Combustion: " + coche.getCombustion());
     }
     public static Coche factoriaCoche(Scanner sc) {
+
         System.out.println("Introduce el numero de Bastidor: ");
-        int numBastidor = sc.nextInt();
+        int numBastidor = leerEnteroSeguro(sc);
+
         System.out.println("Introduce la Marca: ");
         String marca = sc.next();
-        System.out.println("Introduce el Color (blanco, rojo, azul, verde): ");
-        String color1 = sc.next().toLowerCase();
-        Color color = Color.valueOf(color1);
-        sc.nextLine();
-        System.out.println("Introduce el tipo de Combustion (electrico, hibrido, gasoil, gasolina): ");
-        String combustion1 = sc.next().toLowerCase();
-        Combustion combustion = Combustion.valueOf(combustion1);
+
+        System.out.println("Selecciones color (1-BLANCO, 2-ROJO, 3-AZUL, 4-VERDE)");
+        int opcionColor = leerEnteroSeguro(sc);
+        Color color = Color.values()[opcionColor-1];
+
+        System.out.print("Elija opción de motor:(1-ELECTRICO, 2-HIBRIDO, 3-GASOIL, 4-GASOLINA) ");
+        int opcionComb = leerEnteroSeguro(sc);
+        Combustion combustion = Combustion.values()[opcionComb - 1];
+
         Coche coche = new Coche(numBastidor,marca,color,combustion);
+        System.out.println("Coche creado correctamente.");
         return coche;
+    }
+    private static int leerEnteroSeguro(Scanner sc) {
+        Boolean esCorrecto =false;
+        int valor=0;
+        while (!esCorrecto) {
+            //comprobamos si viene un entero
+            if(sc.hasNextInt()){
+                String linea = sc.nextLine();
+                valor= Integer.parseInt(linea.trim());
+                esCorrecto=true;
+            }
+            else{
+                System.out.println("Introduce un entero");
+                sc.nextLine();
+            }
+        }
+        return valor;
     }
 }
